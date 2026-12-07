@@ -47,7 +47,7 @@ GPU: **NVIDIA A10G** (`ml.g5.xlarge`), region `us-east-2`.
 ## What's inside
 
 - **Model registry** (`src/registry.py`) with four configurations: model ID, serving framework, dimension, context length
-- **Deployer** (`src/deployer.py`) for SageMaker **real-time, async, serverless and batch transform** modes
+- **Deployer** (`src/deployer.py`) for SageMaker **real-time and async** endpoints (serverless and batch transform are compared in doc 05)
 - **Client** (`src/client.py`) for sync and async inference (async payloads go through S3)
 - **Benchmarks** (`src/benchmarks.py`): latency at batch 1/5/32, throughput, STS Spearman, classification and separation
 - **Custom TEI image** built and pushed to ECR so Jina v2, unsupported by stock TEI at the time, could run
