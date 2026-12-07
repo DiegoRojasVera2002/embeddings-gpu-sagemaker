@@ -1,0 +1,40 @@
+#!/bin/bash
+set -e
+
+# Get model ID from environment
+MODEL_ID="${HF_MODEL_ID:-jinaai/jina-embeddings-v2-base-es}"
+
+echo "Starting TEI with model: $MODEL_ID"
+
+# Set Hugging Face Hub URL (to fix "relative URL without a base" error)
+export HUGGING_FACE_HUB_URL="https://huggingface.co"
+
+# Start TEI server on port 8081 (internal)
+text-embeddings-router \
+    --model-id "$MODEL_ID" \
+    --port 8081 \
+    --hostname 0.0.0.0 \
+    --json-output \
+    --max-client-batch-size 32 \
+    --max-batch-tokens 16384 &
+
+TEI_PID=$!
+
+# Wait for TEI to be ready
+echo "Waiting for TEI to start..."
+for i in {1..120}; do
+    if curl -s http://localhost:8081/health > /dev/null 2>&1; then
+        echo "TEI is ready!"
+        break
+    fi
+    if [ $i -eq 120 ]; then
+        echo "TEI failed to start in time"
+        exit 1
+    fi
+    sleep 1
+done
+
+# Start SageMaker wrapper on port 8080 (SageMaker's expected port)
+echo "Starting SageMaker wrapper..."
+cd /opt/ml
+exec python3 sagemaker_wrapper.py

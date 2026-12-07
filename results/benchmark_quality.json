@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-01-26T23:58:53.825874",
+  "models": {
+    "e5-multilingual": {
+      "model": "intfloat/multilingual-e5-large-instruct",
+      "dimension": 1024,
+      "sts_spearman": 0.8817781084185481,
+      "classification_acc": 1.0
+    },
+    "bge-m3": {
+      "model": "BAAI/bge-m3",
+      "dimension": 1024,
+      "sts_spearman": 0.9472902309056648,
+      "classification_acc": 1.0
+    },
+    "jina-v2-es-pytorch": {
+      "model": "jinaai/jina-embeddings-v2-base-es",
+      "dimension": 768,
+      "sts_spearman": 0.9540673470250217,
+      "classification_acc": 1.0
+    },
+    "jina-v2-es-tei": {
+      "model": "jinaai/jina-embeddings-v2-base-es",
+      "dimension": 768,
+      "sts_spearman": 0.2916096293767866,
+      "classification_acc": 1.0
+    }
+  }
+}
